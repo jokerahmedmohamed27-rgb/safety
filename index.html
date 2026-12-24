@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أحمد محمد ربيع مصمم ا — اختبار التحديدات الصفراء</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: #131d33;
+      --card-2: #182540;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --gold: #facc15;
+      --ok: #10b981;
+      --bad: #ef4444;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 0%, rgba(250, 204, 21, 0.08), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+      line-height: 1.65;
+    }
+
+    .glass {
+      background: rgba(19, 29, 51, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Lock Screen */
+    .lock-wrap {
+      max-width: 430px;
+      margin: 11vh auto;
+      padding: 32px 26px;
+      text-align: center;
+    }
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .lock-wrap h1 { font-size: 1.35rem; margin-bottom: 6px; }
+    .lock-wrap p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .pass-input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #fff;
+      font-size: 1.25rem;
+      text-align: center;
+      letter-spacing: 8px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .pass-input:focus { border-color: var(--gold); }
+    .lock-err { color: #fca5a5; font-size: 0.86rem; min-height: 22px; margin-bottom: 10px; }
+
+    /* App */
+    .app { max-width: 980px; margin: 0 auto; display: none; }
+    .app.active { display: block; }
+
+    .topbar {
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand h1 { font-size: 1.35rem; color: var(--gold); font-weight: 800; }
+    .brand p { color: var(--muted); font-size: 0.88rem; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .timer-pill {
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    button, select {
+      font-family: inherit;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    button:hover:not(:disabled) { background: var(--card-2); transform: translateY(-1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      color: #fff;
+      font-weight: 700;
+    }
+    button.btn-gold {
+      background: var(--gold);
+      border: none;
+      color: #090d16;
+      font-weight: 800;
+    }
+    button.btn-danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi { padding: 14px 16px; text-align: center; }
+    .kpi .v { font-size: 1.45rem; font-weight: 800; display: block; }
+    .kpi .k { font-size: 0.8rem; color: var(--muted); }
+    .kpi.ok .v { color: var(--ok); }
+    .kpi.bad .v { color: var(--bad); }
+    .kpi.gold .v { color: var(--gold); }
+
+    .toolbar {
+      padding: 16px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+    }
+
+    .progress-box {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .q-card { padding: 26px; margin-bottom: 16px; }
+    .q-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag.page { color: var(--gold); border-color: rgba(250, 204, 21, 0.45); background: rgba(250, 204, 21, 0.1); }
+    .tag.mcq { color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
+    .tag.tf { color: #60a5fa; border-color: rgba(96, 165, 250, 0.35); }
+    .tag.essay { color: #c084fc; border-color: rgba(192, 132, 252, 0.35); }
+
+    .q-prompt {
+      direction: ltr;
+      text-align: left;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .opts { display: flex; flex-direction: column; gap: 10px; direction: ltr; }
+    .opt {
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+    }
+    .opt-key {
+      width: 28px; height: 28px; border-radius: 8px;
+      display: grid; place-items: center;
+      background: rgba(148, 163, 184, 0.14);
+      font-size: 0.82rem; font-weight: 800; color: var(--muted);
+      flex-shrink: 0;
+    }
+    .opt.correct { background: rgba(16, 185, 129, 0.18) !important; border-color: var(--ok) !important; color: #d1fae5; }
+    .opt.wrong { background: rgba(239, 68, 68, 0.18) !important; border-color: var(--bad) !important; color: #fee2e2; }
+
+    .essay-panel {
+      direction: ltr;
+      text-align: left;
+      background: var(--surface);
+      border: 1px dashed rgba(250, 204, 21, 0.4);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .essay-body {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: #fef08a;
+      white-space: pre-line;
+      font-size: 1rem;
+    }
+    .essay-body.show { display: block; }
+
+    .note-box { margin-top: 16px; }
+    .note-box textarea {
+      width: 100%;
+      min-height: 64px;
+      resize: vertical;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .note-box textarea:focus { border-color: var(--accent); }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--ok); color: #6ee7b7; }
+    .feedback.bad { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--bad); color: #fca5a5; }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .summary-card { padding: 26px; display: none; margin-bottom: 18px; }
+    .summary-card.show { display: block; }
+    .score-ring {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin: 8px 0;
+    }
+    .wrong-item {
+      background: var(--surface);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .kbd-hint { text-align: center; color: var(--muted); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Lock Screen -->
+  <section class="glass lock-wrap" id="lockScreen">
+    <div class="lock-badge">⭐ Yellow Highlights Pro</div>
+    <h1>أحمد محمد ربيع مصمم ا</h1>
+    <p>أدخل كلمة المرور لفتح منصة التدريب</p>
+    <input type="password" class="pass-input" id="passInput" placeholder="••••" inputmode="numeric" />
+    <div class="lock-err" id="lockError"></div>
+    <button class="btn-gold" style="width:100%" id="unlockBtn">دخول إلى الاختبار</button>
+  </section>
+
+  <!-- Main App -->
+  <main class="app" id="app">
+    <header class="glass topbar">
+      <div class="brand">
+        <h1>أحمد محمد ربيع مصمم ا</h1>
+        <p>تدريب التحديدات الصفراء (Health, Safety &amp; Risk Assessment)</p>
+      </div>
+      <div class="top-actions">
+        <div class="timer-pill" id="timerBox">00:00</div>
+        <button class="btn-primary" id="finishBtn">إنهاء وعرض التقرير</button>
+        <button id="lockBtn">قفل</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="glass kpi"><span class="v" id="kTotal">0</span><span class="k">أسئلة الجلسة</span></div>
+      <div class="glass kpi"><span class="v" id="kAnswered">0</span><span class="k">تمت الإجابة</span></div>
+      <div class="glass kpi ok"><span class="v" id="kCorrect">0</span><span class="k">صحيح</span></div>
+      <div class="glass kpi bad"><span class="v" id="kWrong">0</span><span class="k">خطأ</span></div>
+      <div class="glass kpi gold"><span class="v" id="kAcc">0%</span><span class="k">الدقة</span></div>
+    </section>
+
+    <section class="glass toolbar">
+      <select id="typeFilter">
+        <option value="ALL">الكل (اختياري + صح/غلط + تعريفات)</option>
+        <option value="QUIZ">اختبارات فقط (اختياري + صح/غلط)</option>
+        <option value="MCQ">اختيار من متعدد (MCQ)</option>
+        <option value="TF">صح وغلط (True / False)</option>
+        <option value="ESSAY">تعريفات ومقالي (Flashcards)</option>
+      </select>
+
+      <select id="stateFilter">
+        <option value="ALL">كل الأسئلة</option>
+        <option value="WRONG">الأخطاء فقط للمراجعة</option>
+        <option value="UNANSWERED">غير المجابة فقط</option>
+      </select>
+
+      <button class="btn-gold" id="shuffleBtn">🔀 تلخبطة فورية</button>
+      <button class="btn-danger" id="resetBtn">🗑️ مسح الحفظ</button>
+    </section>
+
+    <div class="progress-box"><div class="progress-fill" id="progressFill"></div></div>
+
+    <section class="glass summary-card" id="summaryCard">
+      <h2>تقرير الأداء النهائي</h2>
+      <div class="score-ring" id="summaryScore">0%</div>
+      <p id="summaryText" style="color: var(--muted); margin-bottom: 14px;"></p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+        <button class="btn-primary" id="retryWrongBtn">مراجعة الأخطاء فقط</button>
+        <button id="closeSummaryBtn">العودة للأسئلة</button>
+      </div>
+      <div id="wrongList"></div>
+    </section>
+
+    <section class="glass q-card" id="questionCard"></section>
+
+    <div class="nav-bar">
+      <button id="prevBtn">⬅️ السابق</button>
+      <strong id="counter" style="color: var(--muted);">0 / 0</strong>
+      <button class="btn-primary" id="nextBtn">التالي ➡️</button>
+    </div>
+
+    <p class="kbd-hint">اختصارات: <strong>1-4</strong> للاختيار • <strong>← / →</strong> للتنقل • <strong>Space</strong> لإظهار إجابة المقالي</p>
+  </main>
+
+<script>
+const PASS = "273";
+const STORE_KEY = "ahmed_rabie_yellow_pro_v1";
+
+// بنك الأسئلة المستخرج من yellow_highlights.pdf
+const BANK = [
+  // Page 2
+  { id:"p2_e2", page:"2", type:"ESSAY", q:"2. What is meant by safety?", a:"Safety is the protection of people from physical injury." },
+  { id:"p2_e3", page:"2", type:"ESSAY", q:"3. Define a hazard.", a:"A hazard is anything that might cause harm. Hazards may include chemicals, electricity, and working from a ladder." },
+  { id:"p2_e12", page:"2", type:"ESSAY", q:"12. Explain the moral reason for managing safety.", a:"The moral reason is that no one comes to work expecting to be injured or killed." },
+
+  // Page 3 (T/F)
+  { id:"p3_tf5", page:"3", type:"TF", q:"5. Electricity can be considered a workplace hazard.", opts:["True","False"], ans:"True" },
+  { id:"p3_tf6", page:"3", type:"TF", q:"6. An accident is always a planned event.", opts:["True","False"], ans:"False" },
+  { id:"p3_tf7", page:"3", type:"TF", q:"7. An incident could potentially result in an accident.", opts:["True","False"], ans:"True" },
+  { id:"p3_tf8", page:"3", type:"TF", q:"8. An unsafe condition is a type of good workplace condition.", opts:["True","False"], ans:"False" },
+  { id:"p3_tf9", page:"3", type:"TF", q:"9. An unsafe act refers to bad behavior that can degrade the efficiency of an operation.", opts:["True","False"], ans:"True" },
+  { id:"p3_tf10", page:"3", type:"TF", q:"10. Regular maintenance can be used as part of addressing unsafe conditions.", opts:["True","False"], ans:"True" },
+
+  // Page 3-4 (MCQ)
+  { id:"p3_m11", page:"3", type:"MCQ", q:"11. Why do organizations have a legal reason to manage safety?", opts:["A. To increase production","B. Because they have legal obligations","C. To eliminate maintenance","D. Reducing working hours"], ans:"B. Because they have legal obligations" },
+  { id:"p3_m12", page:"3", type:"MCQ", q:"12. Which topic is included in the course syllabus?", opts:["A. Risk assessment","B. Marketing","C. Accounting","D. Machine design only"], ans:"A. Risk assessment" },
+  { id:"p3_m13", page:"3", type:"MCQ", q:"13. What is one financial reason for managing safety?", opts:["A. Accidents cost organizations money","B. Accidents increase profits","C. Safety eliminates all costs","D. Safety reduces employee numbers"], ans:"A. Accidents cost organizations money" },
+  { id:"p3_m14", page:"3", type:"MCQ", q:"14. Which of the following is related to personal protection?", opts:["A. PPE","B. RBD","C. MTTF","D. MTBF"], ans:"A. PPE" },
+  { id:"p3_m15", page:"3-4", type:"MCQ", q:"15. Which statement best describes safety?", opts:["A. Protection of people from physical injury","B. Protection of machines from failure","C. Reduction of production costs","D. Elimination of maintenance"], ans:"A. Protection of people from physical injury" },
+
+  // Page 5 (Essay)
+  { id:"p5_e5", page:"5", type:"ESSAY", q:"5. What are risk management strategies?", a:"Risk management strategies are planned approaches used to identify and manage workplace risks and support effective hazard control." },
+  { id:"p5_e6", page:"5", type:"ESSAY", q:"6. Explain the importance of identifying workplace risks.", a:"Risk identification helps an organization recognize potential hazards and provides the basis for assessing and controlling them." },
+  { id:"p5_e11", page:"5", type:"ESSAY", q:"11. List the main modules of an ideal Safety Management System.", a:"1. Defining risk management strategies.\n2. Using suitable measures to identify risks.\n3. Effective communication across the organization.\n4. Correcting non-conformity issues.\n5. Process improvement." },
+  { id:"p5_e12", page:"5", type:"ESSAY", q:"12. What are OSHA Standards?", a:"OSHA Standards are sets of guidelines and requirements enforced by OSHA to minimize health and safety risks in workplaces." },
+
+  // Page 6 (T/F)
+  { id:"p6_tf10", page:"6", type:"TF", q:"10. Correcting non-conformity issues is part of an ideal Safety Management System.", opts:["True","False"], ans:"True" },
+  { id:"p6_tf11", page:"6", type:"TF", q:"11. Risk management strategies are one of the elements of an ideal Safety Management System.", opts:["True","False"], ans:"True" },
+  { id:"p6_tf12", page:"6", type:"TF", q:"12. OSHA Standards are intended to increase health and safety risks.", opts:["True","False"], ans:"False" },
+  { id:"p6_tf13", page:"6", type:"TF", q:"13. OSHA Standards consist of guidelines and requirements.", opts:["True","False"], ans:"True" },
+  { id:"p6_tf14", page:"6", type:"TF", q:"14. OSHA Standards are related to workplace health and safety.", opts:["True","False"], ans:"True" },
+  { id:"p6_tf15", page:"6", type:"TF", q:"15. OHSAS 18001 stands for Occupational Health and Safety Assessment Series.", opts:["True","False"], ans:"True" },
+
+  // Page 7-8 (MCQ)
+  { id:"p7_m6", page:"7", type:"MCQ", q:"6. Which of the following is included in the ideal Safety Management System?", opts:["A. Effective communication","B. Elimination of training","C. Avoidance of improvement","D. Ignoring non-conformities"], ans:"A. Effective communication" },
+  { id:"p7_m7", page:"7", type:"MCQ", q:"7. What should an organization do with non-conformity issues?", opts:["A. Ignore them","B. Correct them","C. Increase them","D. Hide them"], ans:"B. Correct them" },
+  { id:"p7_m8", page:"7-8", type:"MCQ", q:"8. Which of the following is another element of an ideal Safety Management System?", opts:["A. Process improvement","B. Process neglect","C. Risk increase","D. Communication reduction"], ans:"A. Process improvement" },
+  { id:"p8_m9", page:"8", type:"MCQ", q:"9. What is the main purpose of OSHA Standards?", opts:["A. To increase workplace risks","B. To minimize health and safety risks","C. To increase accidents","D. To eliminate safety requirements"], ans:"B. To minimize health and safety risks" },
+  { id:"p8_m10", page:"8", type:"MCQ", q:"10. OSHA Standards are:", opts:["A. Sets of guidelines and requirements","B. Financial reports","C. Production plans","D. Maintenance schedules"], ans:"A. Sets of guidelines and requirements" },
+
+  // Page 8 (Essay)
+  { id:"p8_e1", page:"8", type:"ESSAY", q:"1. What is a workplace hazard?", a:"A workplace hazard is a condition in the working environment that can cause injury, illness, or death. Hazards can result from equipment, dangerous materials, unsafe working practices, and human behavior." },
+
+  // Page 9 (T/F)
+  { id:"p9_tf1", page:"9", type:"TF", q:"1. A workplace hazard can cause injury, illness, or death.", opts:["True","False"], ans:"True" },
+  { id:"p9_tf2", page:"9", type:"TF", q:"2. Workplace hazards only result from machinery.", opts:["True","False"], ans:"False" },
+  { id:"p9_tf3", page:"9", type:"TF", q:"3. Chemical hazards are one of the main types of workplace hazards.", opts:["True","False"], ans:"True" },
+  { id:"p9_tf4", page:"9", type:"TF", q:"4. Biological hazards are associated only with engineering workplaces.", opts:["True","False"], ans:"False" },
+  { id:"p9_tf5", page:"9", type:"TF", q:"5. Safety or engineering hazards are more likely to affect people working with machinery or on construction sites.", opts:["True","False"], ans:"True" },
+
+  // Page 10-11 (MCQ)
+  { id:"p10_m6", page:"10", type:"MCQ", q:"6. Which of the following is an example of an electrical hazard?", opts:["A. Electric shock","B. Poor lighting","C. Bullying","D. Excessive workload"], ans:"A. Electric shock" },
+  { id:"p11_m7", page:"11", type:"MCQ", q:"7. Biological hazards may be associated with:", opts:["A. Hospitals","B. Laboratories","C. Working with animals","D. All of the above"], ans:"D. All of the above" },
+  { id:"p11_m8", page:"11", type:"MCQ", q:"8. Which of the following is a physical hazard?", opts:["A. Radiation","B. Bullying","C. Excessive workload","D. Harassment"], ans:"A. Radiation" },
+  { id:"p11_m9", page:"11", type:"MCQ", q:"9. Which of the following is NOT a physical hazard?", opts:["A. Excessive noise","B. Vibration","C. Poor illumination","D. Bullying"], ans:"D. Bullying" },
+  { id:"p11_m10", page:"11", type:"MCQ", q:"10. Which condition is an example of a physical hazard?", opts:["A. Slippery floor","B. Stress","C. Aggression","D. Chemical exposure"], ans:"A. Slippery floor" },
+
+  // Page 11 (Essay)
+  { id:"p11_e3", page:"11", type:"ESSAY", q:"3. What is meant by likelihood?", a:"Likelihood is the chance that the hazardous event will occur." },
+  { id:"p11_e4", page:"11", type:"ESSAY", q:"4. What is consequence?", a:"Consequence is the outcome of the hazardous event." },
+
+  // Page 12 (T/F)
+  { id:"p12_tf1", page:"12", type:"TF", q:"1. A hazard is anything that has the potential to cause harm.", opts:["True","False"], ans:"True" },
+  { id:"p12_tf2", page:"12", type:"TF", q:"2. A hazard and risk have exactly the same meaning.", opts:["True","False"], ans:"False" },
+  { id:"p12_tf3", page:"12", type:"TF", q:"3. A hazardous event must occur for a hazard to cause harm.", opts:["True","False"], ans:"True" },
+  { id:"p12_tf4", page:"12", type:"TF", q:"4. Likelihood means the seriousness of the harm.", opts:["True","False"], ans:"False" },
+  { id:"p12_tf5", page:"12", type:"TF", q:"5. Consequence is the outcome of a hazardous event.", opts:["True","False"], ans:"True" },
+  { id:"p12_tf6", page:"12", type:"TF", q:"6. Risk is based on likelihood and consequence.", opts:["True","False"], ans:"True" },
+
+  // Page 13 (MCQ)
+  { id:"p13_m1", page:"13", type:"MCQ", q:"1. What is a hazard?", opts:["A. The result of an accident","B. Anything with the potential to cause harm","C. A risk-control method","D. A review date"], ans:"B. Anything with the potential to cause harm" },
+  { id:"p13_m2", page:"13", type:"MCQ", q:"2. What must happen for a hazard to cause harm?", opts:["A. A review","B. A hazardous event","C. A training session","D. A calculation"], ans:"B. A hazardous event" },
+  { id:"p13_m3", page:"13", type:"MCQ", q:"3. What does likelihood represent?", opts:["A. The seriousness of harm","B. The chance that the hazardous event will occur","C. The cost of an accident","D. The review period"], ans:"B. The chance that the hazardous event will occur" },
+  { id:"p13_m4", page:"13", type:"MCQ", q:"4. What does consequence represent?", opts:["A. The probability of an event","B. The outcome of the hazardous event","C. The hazard itself","D. The control system"], ans:"B. The outcome of the hazardous event" },
+  { id:"p13_m5", page:"13", type:"MCQ", q:"5. Which expression represents risk?", opts:["A. Risk = Likelihood + Consequence","B. Risk = Likelihood × Consequence","C. Risk = Consequence × Likelihood","D. Risk = Hazard × PPE"], ans:"B. Risk = Likelihood × Consequence" },
+
+  // Page 15 (Essay)
+  { id:"p15_e1", page:"15", type:"ESSAY", q:"1. What are the three main ways to reduce workplace risk?", a:"Risk can be reduced by reducing the likelihood of a hazardous event, reducing its consequences, or reducing both." },
+  { id:"p15_e2", page:"15", type:"ESSAY", q:"2. What is the hierarchy of risk control?", a:"It is an ordered set of control measures that helps determine which methods are most effective for controlling workplace risks." },
+
+  // Page 16 (T/F)
+  { id:"p16_tf5", page:"16", type:"TF", q:"5. Preventing contact involves separating workers from hazards.", opts:["True","False"], ans:"True" },
+  { id:"p16_tf6", page:"16", type:"TF", q:"6. Enclosing a hazard behind a barrier can reduce the risk of contact.", opts:["True","False"], ans:"True" },
+  { id:"p16_tf7", page:"16", type:"TF", q:"7. A Safe System of Work explains how activities should be performed to minimize risk.", opts:["True","False"], ans:"True" },
+  { id:"p16_tf8", page:"16", type:"TF", q:"8. PPE is the first and most effective level of the risk control hierarchy.", opts:["True","False"], ans:"False" },
+  { id:"p16_tf9", page:"16", type:"TF", q:"9. Residual risk is the risk that remains after control measures have been implemented.", opts:["True","False"], ans:"True" },
+  { id:"p16_tf10", page:"16", type:"TF", q:"10. Once a control measure has been introduced, no risk can remain.", opts:["True","False"], ans:"False" },
+  { id:"p16_tf11", page:"16", type:"TF", q:"11. Controls that rely on human behavior are generally weaker than controls that do not.", opts:["True","False"], ans:"True" },
+
+  // Page 17 (MCQ)
+  { id:"p17_m1", page:"17", type:"MCQ", q:"1. What is the most effective method of risk control according to the lecture?", opts:["A. Wearing PPE","B. Eliminating the hazard","C. Providing instructions only","D. Warning workers"], ans:"B. Eliminating the hazard" },
+  { id:"p17_m2", page:"17", type:"MCQ", q:"2. Which of the following is the correct sequence of risk control measures?", opts:["A. PPE → SSOW → Prevent contact → Reduce → Eliminate","B. Reduce → PPE → Eliminate → SSOW → Prevent contact","C. Eliminate → Reduce → Prevent contact → SSOW → PPE","D. Prevent contact → Eliminate → PPE → Reduce → SSOW"], ans:"C. Eliminate → Reduce → Prevent contact → SSOW → PPE" },
+  { id:"p17_m3", page:"17", type:"MCQ", q:"3. Which method involves replacing a hazardous substance with a less hazardous one?", opts:["A. Elimination","B. Substitution","C. PPE","D. Warning"], ans:"B. Substitution" },
+  { id:"p17_m4", page:"17", type:"MCQ", q:"4. If a hazard cannot be eliminated, what should be attempted next in the hierarchy?", opts:["A. Reduce the hazard","B. Ignore the hazard","C. Stop assessing risk","D. Rely only on PPE"], ans:"A. Reduce the hazard" },
+  { id:"p17_m5", page:"17", type:"MCQ", q:"5. What does preventing contact aim to achieve?", opts:["A. Increase worker exposure","B. Separate people from hazards","C. Increase maintenance costs","D. Eliminate safety procedures"], ans:"B. Separate people from hazards" },
+
+  // Page 19 (Essay)
+  { id:"p19_e3", page:"19", type:"ESSAY", q:"3. What is an emergency response plan?", a:"It is an organized plan that describes how employers and workers should respond during a workplace emergency. Workers should also receive scheduled training on the plan." },
+  { id:"p19_e4", page:"19", type:"ESSAY", q:"4. What is the difference between an on-site emergency and an off-site emergency?", a:"An on-site emergency occurs within the facility and may affect its people, buildings, production, and normal operations. An off-site emergency occurs outside the facility's boundaries but may directly or indirectly affect the facility and its operations." },
+
+  // Page 20 (T/F)
+  { id:"p20_tf5", page:"20", type:"TF", q:"5. An off-site emergency cannot affect a company's operations.", opts:["True","False"], ans:"False" },
+  { id:"p20_tf6", page:"20", type:"TF", q:"6. An emergency response plan should explain how employers and workers respond to emergencies.", opts:["True","False"], ans:"True" },
+  { id:"p20_tf7", page:"20", type:"TF", q:"7. Workers do not need training if an emergency plan has been written.", opts:["True","False"], ans:"False" },
+  { id:"p20_tf8", page:"20", type:"TF", q:"8. A good emergency plan can help reduce injuries and damage.", opts:["True","False"], ans:"True" },
+  { id:"p20_tf9", page:"20", type:"TF", q:"9. Emergency alarms may use sirens, horns, loudspeakers, or visual signals.", opts:["True","False"], ans:"True" },
+  { id:"p20_tf10", page:"20", type:"TF", q:"10. An emergency plan should never include alternative communication arrangements.", opts:["True","False"], ans:"False" },
+
+  // Page 20 (MCQ)
+  { id:"p20_m1", page:"20", type:"MCQ", q:"1. What is one major purpose of an emergency plan?", opts:["A. To increase workplace hazards","B. To prevent deaths and injuries","C. To eliminate employee training","D. To delay the recovery process"], ans:"B. To prevent deaths and injuries" },
+  { id:"p20_m2", page:"20", type:"MCQ", q:"2. Which of the following can be classified as an emergency?", opts:["A. A routine staff meeting","B. A planned maintenance inspection","C. An unexpected event that threatens people or property","D. A normal production shift"], ans:"C. An unexpected event that threatens people or property" },
+  { id:"p20_m3", page:"20", type:"MCQ", q:"3. Which emergency occurs within a facility's boundaries?", opts:["A. On-site emergency","B. Off-site emergency","C. External inspection","D. Routine operation"], ans:"A. On-site emergency" },
+  { id:"p20_m4", page:"20", type:"MCQ", q:"4. An incident occurs outside a factory but threatens its operations. It is best described as:", opts:["A. A normal operating condition","B. An off-site emergency","C. A scheduled maintenance task","D. A routine production delay"], ans:"B. An off-site emergency" },
+  { id:"p20_m5", page:"20", type:"MCQ", q:"5. Which of the following is a reason for preparing an emergency plan?", opts:["A. To increase property damage","B. To prevent workers from receiving training","C. To support a faster return to normal operations","D. To eliminate emergency communication"], ans:"C. To support a faster return to normal operations" },
+
+  // Page 21 (Essay & T/F)
+  { id:"p21_e2", page:"21", type:"ESSAY", q:"2. What are the three physical states of combustible materials?", a:"Solid, liquid, and gaseous materials. Examples include wood, gasoline, and cooking gas, respectively." },
+  { id:"p21_e3", page:"21", type:"ESSAY", q:"3. Why is oxygen important for the combustion process?", a:"Oxygen supports combustion. Most combustible materials require at least 15% oxygen to ignite and continue burning, while atmospheric air contains approximately 21% oxygen." },
+  { id:"p21_tf5", page:"21", type:"TF", q:"5. Welding and cutting operations can be sources of ignition.", opts:["True","False"], ans:"True" },
+  { id:"p21_tf6", page:"21", type:"TF", q:"6. Static electricity and friction can contribute to fire ignition.", opts:["True","False"], ans:"True" },
+  { id:"p21_tf7", page:"21", type:"TF", q:"7. The number of people present has no effect on the personal danger associated with a fire.", opts:["True","False"], ans:"False" },
+  { id:"p21_tf8", page:"21", type:"TF", q:"8. The storage arrangement and quantity of equipment can influence fire damage.", opts:["True","False"], ans:"True" },
+  { id:"p21_tf9", page:"21", type:"TF", q:"9. A fire can affect neighboring facilities as well as the facility in which it starts.", opts:["True","False"], ans:"True" },
+  { id:"p21_tf10", page:"21", type:"TF", q:"10. Conduction, convection, and radiation are methods of heat transfer.", opts:["True","False"], ans:"True" },
+
+  // Page 22 (MCQ)
+  { id:"p22_m6", page:"22", type:"MCQ", q:"6. Which of the following is a form of heat transfer?", opts:["A. Filtration","B. Convection","C. Lubrication","D. Ventilation only"], ans:"B. Convection" },
+  { id:"p22_m7", page:"22", type:"MCQ", q:"7. Heat transfer through a solid material from a hotter region to a cooler region is called:", opts:["A. Radiation","B. Conduction","C. Combustion","D. Smothering"], ans:"B. Conduction" },
+  { id:"p22_m8", page:"22", type:"MCQ", q:"8. Which method of firefighting works by restricting the oxygen supply?", opts:["A. Cooling","B. Starving","C. Smothering","D. Increasing ventilation"], ans:"C. Smothering" },
+  { id:"p22_m9", page:"22", type:"MCQ", q:"9. Removing combustible materials from the vicinity of a fire is an example of:", opts:["A. Starving the fire","B. Increasing oxygen","C. Increasing heat","D. Accelerating combustion"], ans:"A. Starving the fire" },
+  { id:"p22_m10", page:"22", type:"MCQ", q:"10. Which method of extinguishing a fire interrupts its chemical chain reaction?", opts:["A. Chemical intervention","B. Fuel addition","C. Heating","D. Increasing air circulation"], ans:"A. Chemical intervention" }
+];
+
+let store = JSON.parse(localStorage.getItem(STORE_KEY)) || { answers: {}, notes: {}, elapsed: 0 };
+let session = [];
+let idx = 0;
+let timerId = null;
+
+function persist() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(store));
+  updateKPIs();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildSession(doShuffle = true) {
+  const typeF = document.getElementById("typeFilter").value;
+  const stateF = document.getElementById("stateFilter").value;
+
+  let list = BANK.filter(q => {
+    if (typeF === "QUIZ" && q.type === "ESSAY") return false;
+    if (typeF !== "ALL" && typeF !== "QUIZ" && q.type !== typeF) return false;
+    const rec = store.answers[q.id];
+    if (stateF === "WRONG" && (!rec || rec.ok)) return false;
+    if (stateF === "UNANSWERED" && rec) return false;
+    return true;
+  });
+
+  list = list.map(q => q.type === "MCQ" ? { ...q, opts: shuffle(q.opts) } : { ...q });
+  session = doShuffle ? shuffle(list) : list;
+  idx = 0;
+  document.getElementById("summaryCard").classList.remove("show");
+  updateKPIs();
+  render();
+}
+
+function updateKPIs() {
+  const quizItems = BANK.filter(q => q.type !== "ESSAY");
+  let ok = 0, bad = 0, ans = 0;
+  quizItems.forEach(q => {
+    const r = store.answers[q.id];
+    if (r) { ans++; r.ok ? ok++ : bad++; }
+  });
+  document.getElementById("kTotal").textContent = session.length;
+  document.getElementById("kAnswered").textContent = ans;
+  document.getElementById("kCorrect").textContent = ok;
+  document.getElementById("kWrong").textContent = bad;
+  const acc = ans ? Math.round((ok / ans) * 100) : 0;
+  document.getElementById("kAcc").textContent = acc + "%";
+}
+
+function render() {
+  const card = document.getElementById("questionCard");
+  if (!session.length) {
+    card.innerHTML = `<p style="text-align:center;color:var(--muted);padding:24px;">لا توجد أسئلة مطابقة للفلتر الحالي.</p>`;
+    document.getElementById("counter").textContent = "0 / 0";
+    document.getElementById("progressFill").style.width = "0%";
+    return;
+  }
+
+  const q = session[idx];
+  const rec = store.answers[q.id];
+  const note = store.notes[q.id] || "";
+
+  document.getElementById("counter").textContent = `${idx + 1} / ${session.length}`;
+  document.getElementById("progressFill").style.width = Math.round(((idx + 1) / session.length) * 100) + "%";
+  document.getElementById("prevBtn").disabled = idx === 0;
+  document.getElementById("nextBtn").disabled = idx === session.length - 1;
+
+  const typeLabel = q.type === "MCQ" ? `<span class="tag mcq">MCQ</span>`
+    : q.type === "TF" ? `<span class="tag tf">True / False</span>`
+    : `<span class="tag essay">Essay / Flashcard</span>`;
+
+  let body = "";
+  if (q.type === "ESSAY") {
+    body = `
+      <div class="essay-panel">
+        <button class="btn-gold" id="toggleEssayBtn">إظهار / إخفاء الإجابة (Space)</button>
+        <div class="essay-body" id="essayBody">${q.a}</div>
+      </div>
+    `;
+  } else {
+    const optsHtml = q.opts.map((opt, i) => {
+      let cls = "opt";
+      let dis = "";
+      if (rec) {
+        dis = "disabled";
+        if (opt === q.ans) cls += " correct";
+        else if (opt === rec.selected && !rec.ok) cls += " wrong";
+      }
+      return `
+        <button class="${cls}" ${dis} data-opt="${encodeURIComponent(opt)}">
+          <span class="opt-key">${i + 1}</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    }).join("");
+
+    const fb = rec
+      ? (rec.ok ? `<div class="feedback show ok">✅ إجابة صحيحة!</div>` : `<div class="feedback show bad">❌ خطأ — الإجابة الصحيحة: ${q.ans}</div>`)
+      : "";
+
+    body = `<div class="opts">${optsHtml}</div>${fb}`;
+  }
+
+  card.innerHTML = `
+    <div class="q-top">
+      <div class="tags">
+        <span class="tag page">صفحة ${q.page}</span>
+        ${typeLabel}
+      </div>
+    </div>
+    <div class="q-prompt">${q.q}</div>
+    ${body}
+    <div class="note-box">
+      <textarea id="noteInput" placeholder="اكتب ملاحظتك أو حيلة حفظ سريعة لهذا السؤال...">${note}</textarea>
+    </div>
+  `;
+
+  if (q.type === "ESSAY") {
+    document.getElementById("toggleEssayBtn").addEventListener("click", () => {
+      document.getElementById("essayBody").classList.toggle("show");
+    });
+  } else {
+    card.querySelectorAll(".opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const selected = decodeURIComponent(btn.dataset.opt);
+        store.answers[q.id] = { selected, ok: selected === q.ans };
+        persist();
+        render();
+      });
+    });
+  }
+
+  document.getElementById("noteInput").addEventListener("input", (e) => {
+    store.notes[q.id] = e.target.value;
+    localStorage.setItem(STORE_KEY, JSON.stringify(store));
+  });
+}
+
+function showSummary() {
+  const quizItems = BANK.filter(q => q.type !== "ESSAY");
+  let ok = 0, wrongItems = [];
+  quizItems.forEach(q => {
+    const r = store.answers[q.id];
+    if (r && r.ok) ok++;
+    else wrongItems.push({ q, r });
+  });
+  const pct = Math.round((ok / quizItems.length) * 100);
+  document.getElementById("summaryScore").textContent = `${pct}% (${ok} / ${quizItems.length})`;
+  document.getElementById("summaryText").textContent = `عدد الأسئلة غير الصحيحة أو غير المجابة: ${wrongItems.length}`;
+  document.getElementById("wrongList").innerHTML = wrongItems.slice(0, 25).map(({ q, r }) => `
+    <div class="wrong-item">
+      <strong>[Page ${q.page}] ${q.q}</strong><br/>
+      <span style="color:#fca5a5">إجابتك: ${r ? r.selected : "لم تُجب"}</span> •
+      <span style="color:#6ee7b7">الصحيح: ${q.ans}</span>
+    </div>
+  `).join("");
+  document.getElementById("summaryCard").classList.add("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startTimer() {
+  clearInterval(timerId);
+  timerId = setInterval(() => {
+    store.elapsed = (store.elapsed || 0) + 1;
+    const m = String(Math.floor(store.elapsed / 60)).padStart(2, "0");
+    const s = String(store.elapsed % 60).padStart(2, "0");
+    document.getElementById("timerBox").textContent = `${m}:${s}`;
+    if (store.elapsed % 5 === 0) localStorage.setItem(STORE_KEY, JSON.stringify(store));
+  }, 1000);
+}
+
+function unlock() {
+  const val = document.getElementById("passInput").value.trim();
+  if (val === PASS) {
+    sessionStorage.setItem("rabie_auth_273", "1");
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("app").classList.add("active");
+    buildSession(true);
+    startTimer();
+  } else {
+    document.getElementById("lockError").textContent = "كلمة المرور غير صحيحة";
+  }
+}
+
+document.getElementById("unlockBtn").addEventListener("click", unlock);
+document.getElementById("passInput").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
+document.getElementById("lockBtn").addEventListener("click", () => {
+  sessionStorage.removeItem("rabie_auth_273");
+  location.reload();
+});
+
+document.getElementById("typeFilter").addEventListener("change", () => buildSession(false));
+document.getElementById("stateFilter").addEventListener("change", () => buildSession(false));
+document.getElementById("shuffleBtn").addEventListener("click", () => buildSession(true));
+document.getElementById("prevBtn").addEventListener("click", () => { if (idx > 0) { idx--; render(); } });
+document.getElementById("nextBtn").addEventListener("click", () => { if (idx < session.length - 1) { idx++; render(); } });
+document.getElementById("finishBtn").addEventListener("click", showSummary);
+document.getElementById("closeSummaryBtn").addEventListener("click", () => document.getElementById("summaryCard").classList.remove("show"));
+document.getElementById("retryWrongBtn").addEventListener("click", () => {
+  document.getElementById("stateFilter").value = "WRONG";
+  buildSession(true);
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (confirm("مسح كل الإجابات والملاحظات والوقت المحفوظ؟")) {
+    store = { answers: {}, notes: {}, elapsed: 0 };
+    persist();
+    buildSession(true);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!document.getElementById("app").classList.contains("active")) return;
+  if (document.activeElement && document.activeElement.tagName === "TEXTAREA") return;
+  const q = session[idx];
+  if (!q) return;
+  if (e.key === "ArrowRight") { if (idx > 0) { idx--; render(); } }
+  else if (e.key === "ArrowLeft") { if (idx < session.length - 1) { idx++; render(); } }
+  else if (e.key === " " && q.type === "ESSAY") {
+    e.preventDefault();
+    const el = document.getElementById("essayBody");
+    if (el) el.classList.toggle("show");
+  } else if (["1","2","3","4"].includes(e.key) && q.type !== "ESSAY") {
+    const btns = document.querySelectorAll("#questionCard .opt");
+    const target = btns[Number(e.key) - 1];
+    if (target && !target.disabled) target.click();
+  }
+});
+
+if (sessionStorage.getItem("rabie_auth_273") === "1") {
+  document.getElementById("lockScreen").style.display = "none";
+  document.getElementById("app").classList.add("active");
+  buildSession(true);
+  startTimer();
+}
+</script>
+</body>
+</html>
